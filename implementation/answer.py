@@ -41,7 +41,7 @@ base_url = os.getenv('OPENROUTER_BASE_URL')
 vectorstore = Chroma(persist_directory=DB_NAME, embedding_function=embeddings)
 retriever = vectorstore.as_retriever()
 llm = ChatOpenRouter(
-    model_name=MODEL, api_key=api_key, temperature=0)
+    model_name=MODEL, api_key=api_key, base_url=base_url, temperature=0)
 
 
 # print(f"API_KEY {api_key} BASE {base_url}")
